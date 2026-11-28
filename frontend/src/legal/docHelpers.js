@@ -11,7 +11,7 @@ export function val(x, lang, key) {
 export function operatorPhrase(lang) {
   const name = val(R.fullName, lang, 'fullName')
   if (R.status === 'ip') return lang === 'ru' ? `индивидуальный предприниматель ${name}` : `individual entrepreneur ${name}`
-  if (R.status === 'npd') return lang === 'ru' ? `${name}, плательщик налога на профессиональный доход` : `${name}, a professional income tax payer`
+  if (R.status === 'npd') return lang === 'ru' ? `${name}, физическое лицо, плательщик налога на профессиональный доход` : `${name}, an individual paying the professional income tax`
   return `${name} (⟦status⟧)`
 }
 
