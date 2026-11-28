@@ -9,6 +9,15 @@ function Visual({ type }) {
           <div className="v-phone"><div className="v-phone-bar" /><div className="v-pill">● В пути</div><div className="v-row" /><div className="v-row s" /><div className="v-scan">▮▯▮▮▯▮▯▮▮</div><div className="v-btn">Вручить</div></div>
         </div>
       )
+    case 'words':
+      return (
+        <div className="v-words">
+          <div className="w">apple</div>
+          <div className="o on">яблоко</div>
+          <div className="o">груша</div>
+          <div className="o">слива</div>
+        </div>
+      )
     case 'interview':
       return (
         <div className="v-chat">

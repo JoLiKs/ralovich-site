@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <script>
-      (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();
+      (function(){try{var t=localStorage.getItem('site-theme');if(t!=='light')t='dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
@@ -18,7 +18,7 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-93J0D5WFVV');
+      gtag('config', 'G-93J0D5WFVV', { linker: { domains: ['ralovich.by', 'www.ralovich.by', 'ralovich.com', 'www.ralovich.com'] } });
     </script>
     <script type="application/ld+json">
     {

@@ -84,7 +84,7 @@ export const content = {
         "live": "Открыть тренажёр",
         "featured": "Избранное"
       },
-      "carousel": { "title": "Проекты в работе", "projectLabel": "Проект в работе", "noLink": "Под NDA" },
+      "carousel": { "title": "", "projectLabel": "Проект в работе", "noLink": "Под NDA" },
       "testimonials": [],
       "items": [
           {
@@ -130,6 +130,25 @@ export const content = {
           ],
           "link": "https://github.com/JoLiKs/Conversations",
           "liveLink": "https://ralovich.com/conversation/"
+        },
+        {
+          "id": "english", "icon": "🇬🇧",
+          "title": "English trainer",
+          "category": "saas",
+          "problem": "Слова забываются, если их только читать списком, а не выбирать перевод.",
+          "solution": "Веб-тренажёр английских слов: карточка, пять вариантов, очки за верные ответы и таблица лидеров.",
+          "features": [
+            "Раунды по 10 карточек и пять вариантов перевода",
+            "Очки, личный рекорд и общая таблица лидеров",
+            "Несколько тем оформления, в том числе школьная тетрадь"
+          ],
+          "technologies": [
+            "Python",
+            "FastAPI",
+            "SQLite",
+            "JavaScript"
+          ],
+          "liveLink": "https://ralovich.com/english/"
         },
         {
           "id": "vtoroy", "icon": "🌱",
@@ -337,7 +356,7 @@ export const content = {
         "live": "Open trainer",
         "featured": "Featured"
       },
-      "carousel": { "title": "Projects in progress", "projectLabel": "Project in progress", "noLink": "Under NDA" },
+      "carousel": { "title": "", "projectLabel": "Project in progress", "noLink": "Under NDA" },
       "testimonials": [],
       "items": [
           {
@@ -383,6 +402,25 @@ export const content = {
           ],
           "link": "https://github.com/JoLiKs/Conversations",
           "liveLink": "https://ralovich.com/conversation/"
+        },
+        {
+          "id": "english", "icon": "🇬🇧",
+          "title": "English trainer",
+          "category": "saas",
+          "problem": "Words fade if you only read a list and never pick the translation.",
+          "solution": "A web trainer for English words: a card, five choices, points for correct answers and a leaderboard.",
+          "features": [
+            "Rounds of 10 cards with five translation choices",
+            "Points, a personal record and a shared leaderboard",
+            "Several themes, including a school-notebook look"
+          ],
+          "technologies": [
+            "Python",
+            "FastAPI",
+            "SQLite",
+            "JavaScript"
+          ],
+          "liveLink": "https://ralovich.com/english/"
         },
         {
           "id": "vtoroy", "icon": "🌱",

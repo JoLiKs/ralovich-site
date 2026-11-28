@@ -18,7 +18,7 @@ function App() {
     const root = document.documentElement
     root.classList.add('theme-anim')
     root.dataset.theme = theme
-    localStorage.setItem('theme', theme)
+    localStorage.setItem('site-theme', theme)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f7fb' : '#0a0a0a')
     const id = setTimeout(() => root.classList.remove('theme-anim'), 450)
     return () => clearTimeout(id)
@@ -40,7 +40,7 @@ function App() {
 
   useEffect(() => {
     if (!GA_ID || typeof window.gtag !== 'function') return
-    window.gtag('config', GA_ID, { page_path: window.location.pathname })
+    window.gtag('config', GA_ID, { page_path: window.location.pathname, linker: { domains: ['ralovich.by', 'www.ralovich.by', 'ralovich.com', 'www.ralovich.com'] } })
   }, [])
 
   const portfolioItems = useMemo(
