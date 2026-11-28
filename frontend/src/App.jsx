@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { content, GA_ID } from './data/content.js'
+import { content } from './data/content.js'
 import ProjectCarousel, { buildCards } from './components/ProjectCarousel.jsx'
 import ProjectCard from './components/ProjectCard.jsx'
 import { cardMeta, cardCopy } from './data/portfolioCards.js'
 import './App.css'
+import CookieBanner from './legal/CookieBanner.jsx'
+import LegalLinks from './legal/LegalLinks.jsx'
+import { legalUi } from './legal/texts.js'
 
 const filterKeys = ['all', 'saas', 'automation']
 
@@ -36,11 +39,6 @@ function App() {
     const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    if (!GA_ID || typeof window.gtag !== 'function') return
-    window.gtag('config', GA_ID, { page_path: window.location.pathname, linker: { domains: ['ralovich.by', 'www.ralovich.by', 'ralovich.com', 'www.ralovich.com'] } })
   }, [])
 
   const portfolioItems = useMemo(
@@ -297,6 +295,7 @@ function App() {
               </div>
               <div className="form-group"><textarea id="message" name="message" required placeholder=" " /><label htmlFor="message">{t.contact.formLabels.message}</label></div>
               <button type="submit" className="btn btn-primary" disabled={submitting}>{submitting ? '...' : t.contact.formLabels.submit}</button>
+              <p className="form-legal-note">{legalUi[lang].formNote.before}<a href="/privacy/">{legalUi[lang].formNote.link}</a>{legalUi[lang].formNote.after}</p>
             </form>
           </div>
         </div>
@@ -313,9 +312,11 @@ function App() {
             </div>
             <div className="footer-social"><a className="social-link" href="https://t.me/kiinaui" target="_blank" rel="noreferrer">TG</a></div>
           </div>
+          <LegalLinks lang={lang} />
           <div className="footer-bottom">© {new Date().getFullYear()} {t.footer.rights}</div>
         </div>
       </footer>
+      <CookieBanner lang={lang} />
     </div>
   )
 }

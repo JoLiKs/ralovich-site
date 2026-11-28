@@ -84,7 +84,16 @@ def main():
     if static_local.exists():
         upload_tree(ftp, static_local, f'{REMOTE_BASE}/static')
 
-    for name in ['index.html', 'favicon.ico', 'logo192.png', 'logo512.png', 'manifest.json', 'robots.txt']:
+    # Legal pages: /privacy/ and /offer/ (multi-page build)
+    for page in ['privacy', 'offer']:
+        local = build_dir / page / 'index.html'
+        if not local.exists():
+            print(f'Build is missing {page}/index.html', file=sys.stderr)
+            sys.exit(1)
+        upload_file(ftp, local, f'{REMOTE_BASE}/{page}/index.html')
+
+    # index.html last, so the new page only goes live once all its assets are uploaded
+    for name in ['favicon.ico', 'logo192.png', 'logo512.png', 'manifest.json', 'robots.txt', 'index.html']:
         local = build_dir / name
         if local.exists():
             upload_file(ftp, local, f'{REMOTE_BASE}/{name}')
