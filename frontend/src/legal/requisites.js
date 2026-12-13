@@ -20,7 +20,7 @@ export const requisites = {
   // required: адрес для обращений по персональным данным (место жительства или пребывания), ст. 5, 11 Закона № 99-З
   address: { ru: 'Республика Беларусь, г. Глубокое, ул. Советская, д. 240, кв. 15', en: 'apt. 15, 240 Sovetskaya St., Glubokoye, Republic of Belarus' },
   // required: email для обращений
-  email: 'kiinaui@icloud.com',
+  email: 'egor@ralovich.com',
   telegram: '@kiinaui',
 
   // required: оплата по оферте
