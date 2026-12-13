@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Maker – изображения и видео нейросетями | Егор Ралович</title>
+<meta name="description" content="Портфолио: изображения и видео, созданные нейросетями. Сюрреализм, концепт-арт, персонажи, предметка, пейзажи и ожившие кадры.">
+<meta property="og:title" content="AI Maker – изображения и видео нейросетями">
+<meta property="og:description" content="41 работ и 6 роликов: сюрреализм, концепт-арт, персонажи, предметка, пейзажи.">
+<meta property="og:image" content="https://ralovich.com/aimaker/img/hourglass-ocean-s.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a1f'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='900' text-anchor='middle' fill='%230f0d0b'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/aimaker/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(/aimaker/fonts/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(/aimaker/fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/aimaker/fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/aimaker/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#0f0d0b;--ink2:#191512;--paper:#f3ead9;--dim:#a99c87;--hot:#ff5a1f;--acid:#d7ff3a;--line:rgba(243,234,217,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--hot);color:var(--ink)}
+body:before{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,48px);background:rgba(15,13,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:900 15px/1 Unbounded,sans-serif;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--hot);box-shadow:0 0 18px var(--hot);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.6);opacity:.6}}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bar nav a{font:600 13px/1 Manrope,sans-serif;text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:99px;transition:.25s;white-space:nowrap}
+.bar nav a:hover{background:var(--paper);color:var(--ink)}
+.bar nav a.cta{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.bar nav a.cta:hover{background:var(--acid);border-color:var(--acid)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding-top:90px;padding-bottom:40px;position:relative}
+.kicker{font:600 12px/1.4 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);display:flex;gap:12px;align-items:center}
+.kicker:before{content:"";width:38px;height:1px;background:var(--hot)}
+h1{font:900 clamp(38px,5.9vw,104px)/.9 Unbounded,sans-serif;letter-spacing:-.04em;margin:22px 0 26px;text-transform:uppercase}
+h1 .o{color:var(--dim);font-weight:400}
+h1 .h{color:var(--hot);display:inline-block;transform:rotate(-4deg)}
+.lead{max-width:520px;font-size:clamp(16px,1.5vw,19px);color:#e5dac5}
+.lead b{color:var(--acid);font-weight:600}
+.hero-stats{display:flex;gap:clamp(18px,3vw,40px);margin-top:34px;flex-wrap:wrap}
+.hero-stats div{font:700 clamp(28px,3.4vw,44px)/1 Unbounded,sans-serif}
+.hero-stats span{display:block;font:500 12px/1.3 Manrope,sans-serif;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.pile{position:relative;height:min(78vh,680px)}
+.pile figure{position:absolute;border:7px solid var(--paper);border-bottom-width:34px;box-shadow:0 30px 60px rgba(0,0,0,.55);background:var(--paper);transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:zoom-in;will-change:transform}
+.pile figure img{width:100%;height:100%;object-fit:cover}
+.pile figcaption{position:absolute;left:4px;right:4px;bottom:-28px;font:600 11px/1.2 Manrope,sans-serif;color:#3a312a;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pile figure:hover{z-index:9;transform:rotate(0deg) scale(1.05)!important}
+.p1{width:50%;aspect-ratio:3/4;left:0;top:8%;transform:rotate(-8deg)}
+.p2{width:52%;aspect-ratio:3/4;left:26%;top:0;transform:rotate(5deg);z-index:2}
+.p3{width:46%;aspect-ratio:3/4;right:0;top:34%;transform:rotate(-3deg);z-index:3}
+.p4{width:62%;aspect-ratio:16/9;left:4%;bottom:0;transform:rotate(3deg);z-index:4}
+.sticker{position:absolute;z-index:6;right:6%;top:4%;width:118px;height:118px;border-radius:50%;background:var(--acid);color:var(--ink);display:grid;place-items:center;text-align:center;font:800 12px/1.15 Unbounded,sans-serif;text-transform:uppercase;transform:rotate(14deg);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(374deg)}}
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--ink2)}
+.marquee div{display:inline-block;animation:run 38s linear infinite;font:700 clamp(18px,2.4vw,30px)/1 Unbounded,sans-serif;text-transform:uppercase}
+.marquee span{margin:0 22px}
+.marquee em{font-style:normal;color:var(--hot)}
+@keyframes run{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(70px,10vw,130px) 0 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+h2{font:900 clamp(34px,5.6vw,80px)/.92 Unbounded,sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+h2 sup{font:700 .28em/1 Manrope,sans-serif;color:var(--hot);vertical-align:top;margin-left:8px;letter-spacing:0}
+.sh p{max-width:420px;color:var(--dim)}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px;position:sticky;top:64px;z-index:30;padding:10px 0;background:linear-gradient(var(--ink) 70%,rgba(15,13,11,0))}
+.filters button{font:600 14px/1 Manrope,sans-serif;color:var(--paper);background:transparent;border:1px solid var(--line);border-radius:99px;padding:12px 16px;cursor:pointer;transition:.2s;display:flex;gap:8px;align-items:center}
+.filters button small{font:700 11px/1 Unbounded,sans-serif;color:var(--dim)}
+.filters button:hover{border-color:var(--paper)}
+.filters button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.filters button.on small{color:var(--hot)}
+/* gallery */
+.grid{columns:4 260px;column-gap:16px}
+.card{break-inside:avoid;margin:0 0 16px;position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--ink2);opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.card.in{opacity:1;transform:none}
+.card.hide{display:none}
+.card img{width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .5s}
+.card:hover img{transform:scale(1.06)}
+.card .meta{position:absolute;inset:auto 0 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,rgba(10,8,6,.88));display:flex;justify-content:space-between;align-items:flex-end;gap:10px;transform:translateY(100%);transition:transform .4s}
+.card:hover .meta,.card:focus-visible .meta{transform:none}
+.card .meta b{font:700 14px/1.25 Manrope,sans-serif}
+.card .meta span{font:700 10px/1 Unbounded,sans-serif;color:var(--acid);white-space:nowrap}
+.card .no{position:absolute;top:10px;left:10px;font:700 10px/1 Unbounded,sans-serif;background:rgba(15,13,11,.7);padding:6px 8px;border-radius:99px;backdrop-filter:blur(6px)}
+.card:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media (hover:none){.card .meta{transform:none;padding-top:30px}.card .meta b{font-size:12px}}
+/* video */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vid{position:relative;border-radius:4px;overflow:hidden;background:var(--ink2);cursor:zoom-in;border:1px solid var(--line)}
+.vid video{width:100%;aspect-ratio:var(--ar,3/4);object-fit:cover}
+.vid .cap{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font:600 14px/1.3 Manrope,sans-serif}
+.vid .cap span{font:700 10px/1.3 Unbounded,sans-serif;color:var(--hot);white-space:nowrap}
+.vid .rec{position:absolute;top:10px;left:10px;font:700 10px/1 Unbounded,sans-serif;background:var(--hot);color:var(--ink);padding:6px 8px;border-radius:99px}
+/* service */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:28px 24px 34px 0;border-bottom:1px solid var(--line)}
+.svc div+div{padding-left:24px;border-left:1px solid var(--line)}
+.svc b{display:block;font:700 13px/1 Unbounded,sans-serif;color:var(--hot);margin-bottom:16px}
+.svc h3{font:700 20px/1.2 Unbounded,sans-serif;margin-bottom:12px;text-transform:uppercase;letter-spacing:-.01em}
+.svc p{color:#d8ccb6;font-size:15.5px}
+.how{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.how span{border:1px dashed var(--line);border-radius:99px;padding:10px 16px;font-size:14px;color:#e5dac5}
+.how span i{font-style:normal;color:var(--acid);font-weight:700;margin-right:6px}
+/* contact */
+.contact{margin:clamp(70px,10vw,130px) 0 0;background:var(--hot);color:var(--ink);padding:clamp(40px,7vw,90px) 0;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(38px,7.4vw,112px)}
+.contact p{max-width:560px;margin:22px 0 30px;font-size:18px;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;font:700 15px/1 Unbounded,sans-serif;padding:20px 26px;border-radius:99px;border:2px solid var(--ink);transition:.25s}
+.btns a.main{background:var(--ink);color:var(--paper)}
+.btns a:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:6px 6px 0 var(--ink)}
+.contact .big{position:absolute;right:-2vw;bottom:-5vw;font:900 22vw/1 Unbounded,sans-serif;opacity:.1;pointer-events:none;letter-spacing:-.06em}
+footer{padding:26px 0 36px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.985);display:none;grid-template-rows:auto 1fr auto;opacity:0;transition:opacity .25s}
+.lb.open{display:grid}
+.lb.show{opacity:1}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,3vw,30px);gap:12px}
+.lb-top .t{font:700 clamp(13px,1.6vw,17px)/1.3 Unbounded,sans-serif}
+.lb-top .t small{display:block;font:600 11px/1.4 Manrope,sans-serif;color:var(--acid);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.lb-stage{position:relative;display:grid;place-items:center;min-height:0;padding:0 clamp(8px,6vw,90px)}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;object-fit:contain;border-radius:3px;box-shadow:0 20px 80px rgba(0,0,0,.6);user-select:none;-webkit-user-drag:none}
+.lb button{font:700 22px/1 Manrope,sans-serif;color:var(--paper);background:rgba(243,234,217,.08);border:1px solid var(--line);width:52px;height:52px;border-radius:50%;cursor:pointer;transition:.2s;flex:none}
+.lb button:hover{background:var(--hot);color:var(--ink);border-color:var(--hot)}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:clamp(8px,2vw,24px)}.lb .next{right:clamp(8px,2vw,24px)}
+.lb-bot{text-align:center;padding:12px;font:700 12px/1 Unbounded,sans-serif;color:var(--dim)}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:auto;padding-top:100px}
+ .pile{height:min(120vw,560px);margin-top:10px}
+ .bar nav a:not(.cta){display:none}
+ .filters{top:56px;flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1*clamp(16px,4vw,48px));margin-right:calc(-1*clamp(16px,4vw,48px));padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px);scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filters button{white-space:nowrap}
+ .grid{columns:2 150px;column-gap:10px}.card{margin-bottom:10px}
+ .svc div+div{padding-left:0;border-left:0}
+ .lb .nav{top:auto;bottom:-62px;transform:none}
+ .lb-stage{padding:0 8px;margin-bottom:62px}
+ .lb-stage img,.lb-stage video{max-height:calc(100svh - 220px)}
+ .vids{grid-template-columns:repeat(2,1fr);gap:10px}
+ .vid .cap{flex-direction:column;gap:4px;padding:10px;font-size:13px}
+ .lb .prev{left:calc(50% - 64px)}.lb .next{right:calc(50% - 64px)}
+ .sticker{width:92px;height:92px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <a class="logo" href="#top"><i></i>AI MAKER</a>
+ <nav>
+  <a href="#works">Работы</a>
+  <a href="#video">Видео</a>
+  <a href="#service">Услуга</a>
+  <a href="/">ralovich.com</a>
+  <a class="cta" href="#contact">Обсудить проект</a>
+ </nav>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+ <div>
+  <div class="kicker">Егор Ралович · нейросети</div>
+  <h1>Картинки <span class="o">и видео</span>, которых <span class="h">не было</span></h1>
+  <p class="lead">Собираю изображения и ролики нейросетями под задачу: от странной идеи до готового кадра. Ниже – <b>41 работ</b> из серии, которую я сделал для фотостоков, и <b>6 роликов</b>, в которых эти картинки оживают.</p>
+  <div class="hero-stats">
+   <div>41<span>работ в галерее</span></div>
+   <div>6<span>ожившие сцены</span></div>
+   <div>5<span>направлений</span></div>
+  </div>
+ </div>
+ <div class="pile" aria-hidden="false">
+  <figure class="p1" data-open="hourglass-ocean" tabindex="0" role="button"><img src="/aimaker/img/hourglass-ocean-s.webp" alt="Шторм в песочных часах" fetchpriority="high"><figcaption>№01 · Шторм в песочных часах</figcaption></figure><figure class="p2" data-open="fox-fire" tabindex="0" role="button"><img src="/aimaker/img/fox-fire-s.webp" alt="Огненный лис" fetchpriority="high"><figcaption>№21 · Огненный лис</figcaption></figure><figure class="p3" data-open="astronaut-jellyfish" tabindex="0" role="button"><img src="/aimaker/img/astronaut-jellyfish-s.webp" alt="Астронавт и медузы" fetchpriority="high"><figcaption>№20 · Астронавт и медузы</figcaption></figure><figure class="p4" data-open="train-moon" tabindex="0" role="button"><img src="/aimaker/img/train-moon-s.webp" alt="Поезд под северным сиянием" fetchpriority="high"><figcaption>№11 · Поезд под северным сиянием</figcaption></figure>
+  <div class="sticker">сделано<br>нейро<br>сетями</div>
+ </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div><span>Сюрреализм</span><em>✦</em><span>Концепт-арт</span><em>✦</em><span>Персонажи</span><em>✦</em><span>Предметка</span><em>✦</em><span>Пейзажи</span><em>✦</em><span>Видео из картинок</span><em>✦</em><span>Сюрреализм</span><em>✦</em><span>Концепт-арт</span><em>✦</em><span>Персонажи</span><em>✦</em><span>Предметка</span><em>✦</em><span>Пейзажи</span><em>✦</em><span>Видео из картинок</span><em>✦</em><span>Сюрреализм</span><em>✦</em><span>Концепт-арт</span><em>✦</em><span>Персонажи</span><em>✦</em><span>Предметка</span><em>✦</em><span>Пейзажи</span><em>✦</em><span>Видео из картинок</span><em>✦</em><span>Сюрреализм</span><em>✦</em><span>Концепт-арт</span><em>✦</em><span>Персонажи</span><em>✦</em><span>Предметка</span><em>✦</em><span>Пейзажи</span><em>✦</em><span>Видео из картинок</span><em>✦</em></div></div>
+
+<section id="works">
+ <div class="wrap">
+  <div class="sh"><h2>Галерея<sup>41</sup></h2><p>Нажми на любую работу, чтобы открыть крупно. Листать – стрелками, свайпом или колесом.</p></div>
+  <div class="filters" role="tablist"><button type="button" class="on" data-f="all" aria-selected="true">Все <small>41</small></button><button type="button" data-f="surreal" aria-selected="false">Сюрреализм <small>9</small></button><button type="button" data-f="worlds" aria-selected="false">Концепт-арт и миры <small>10</small></button><button type="button" data-f="creatures" aria-selected="false">Персонажи и существа <small>8</small></button><button type="button" data-f="objects" aria-selected="false">Предметка <small>8</small></button><button type="button" data-f="land" aria-selected="false">Пейзажи <small>6</small></button></div>
+  <div class="grid" id="grid"><div class="card" tabindex="0" role="button" data-open="hourglass-ocean" data-cat="surreal" aria-label="Шторм в песочных часах"><img src="/aimaker/img/hourglass-ocean-s.webp" width="540" height="720" alt="Шторм в песочных часах" loading="eager" decoding="async"><span class="no">№01</span><div class="meta"><b>Шторм в песочных часах</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="lava-tea" data-cat="surreal" aria-label="Чашка с вулканом"><img src="/aimaker/img/lava-tea-s.webp" width="540" height="720" alt="Чашка с вулканом" loading="eager" decoding="async"><span class="no">№02</span><div class="meta"><b>Чашка с вулканом</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="piano-waterfall" data-cat="surreal" aria-label="Рояль-водопад"><img src="/aimaker/img/piano-waterfall-s.webp" width="720" height="405" alt="Рояль-водопад" loading="eager" decoding="async"><span class="no">№03</span><div class="meta"><b>Рояль-водопад</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="book-ocean-waves" data-cat="surreal" aria-label="Океан между страниц"><img src="/aimaker/img/book-ocean-waves-s.webp" width="720" height="405" alt="Океан между страниц" loading="eager" decoding="async"><span class="no">№04</span><div class="meta"><b>Океан между страниц</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="teacup-whirlpool" data-cat="surreal" aria-label="Водоворот в чашке"><img src="/aimaker/img/teacup-whirlpool-s.webp" width="540" height="720" alt="Водоворот в чашке" loading="eager" decoding="async"><span class="no">№05</span><div class="meta"><b>Водоворот в чашке</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="glass-head-galaxy" data-cat="surreal" aria-label="Галактика в голове"><img src="/aimaker/img/glass-head-galaxy-s.webp" width="540" height="720" alt="Галактика в голове" loading="eager" decoding="async"><span class="no">№06</span><div class="meta"><b>Галактика в голове</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="ladder-moon" data-cat="surreal" aria-label="Лестница к луне"><img src="/aimaker/img/ladder-moon-s.webp" width="540" height="720" alt="Лестница к луне" loading="lazy" decoding="async"><span class="no">№07</span><div class="meta"><b>Лестница к луне</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="hourglass-seasons" data-cat="surreal" aria-label="Песочные часы времён года"><img src="/aimaker/img/hourglass-seasons-s.webp" width="540" height="720" alt="Песочные часы времён года" loading="lazy" decoding="async"><span class="no">№08</span><div class="meta"><b>Песочные часы времён года</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="fish-bowl-city" data-cat="surreal" aria-label="Город в аквариуме"><img src="/aimaker/img/fish-bowl-city-s.webp" width="540" height="720" alt="Город в аквариуме" loading="lazy" decoding="async"><span class="no">№09</span><div class="meta"><b>Город в аквариуме</b><span>Сюрреализм</span></div></div><div class="card" tabindex="0" role="button" data-open="library-tree" data-cat="worlds" aria-label="Библиотека в дереве"><img src="/aimaker/img/library-tree-s.webp" width="540" height="720" alt="Библиотека в дереве" loading="lazy" decoding="async"><span class="no">№10</span><div class="meta"><b>Библиотека в дереве</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="train-moon" data-cat="worlds" aria-label="Поезд под северным сиянием"><img src="/aimaker/img/train-moon-s.webp" width="720" height="405" alt="Поезд под северным сиянием" loading="lazy" decoding="async"><span class="no">№11</span><div class="meta"><b>Поезд под северным сиянием</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="upside-down" data-cat="worlds" aria-label="Перевёрнутый город"><img src="/aimaker/img/upside-down-s.webp" width="720" height="405" alt="Перевёрнутый город" loading="lazy" decoding="async"><span class="no">№12</span><div class="meta"><b>Перевёрнутый город</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="waterfall-space" data-cat="worlds" aria-label="Остров с водопадом в космос"><img src="/aimaker/img/waterfall-space-s.webp" width="720" height="405" alt="Остров с водопадом в космос" loading="lazy" decoding="async"><span class="no">№13</span><div class="meta"><b>Остров с водопадом в космос</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="turtle-city-ocean" data-cat="worlds" aria-label="Черепаха-храм"><img src="/aimaker/img/turtle-city-ocean-s.webp" width="720" height="405" alt="Черепаха-храм" loading="lazy" decoding="async"><span class="no">№14</span><div class="meta"><b>Черепаха-храм</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="cherry-blossom-whale" data-cat="worlds" aria-label="Кит в лепестках сакуры"><img src="/aimaker/img/cherry-blossom-whale-s.webp" width="720" height="405" alt="Кит в лепестках сакуры" loading="lazy" decoding="async"><span class="no">№15</span><div class="meta"><b>Кит в лепестках сакуры</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="lavender-castle-floating" data-cat="worlds" aria-label="Парящий замок"><img src="/aimaker/img/lavender-castle-floating-s.webp" width="720" height="405" alt="Парящий замок" loading="lazy" decoding="async"><span class="no">№16</span><div class="meta"><b>Парящий замок</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="tree-bridge-village" data-cat="worlds" aria-label="Деревня в кронах"><img src="/aimaker/img/tree-bridge-village-s.webp" width="720" height="405" alt="Деревня в кронах" loading="lazy" decoding="async"><span class="no">№17</span><div class="meta"><b>Деревня в кронах</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="mushroom-kingdom-giant" data-cat="worlds" aria-label="Лес светящихся грибов"><img src="/aimaker/img/mushroom-kingdom-giant-s.webp" width="540" height="720" alt="Лес светящихся грибов" loading="lazy" decoding="async"><span class="no">№18</span><div class="meta"><b>Лес светящихся грибов</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="underwater-castle" data-cat="worlds" aria-label="Затонувший замок"><img src="/aimaker/img/underwater-castle-s.webp" width="720" height="405" alt="Затонувший замок" loading="lazy" decoding="async"><span class="no">№19</span><div class="meta"><b>Затонувший замок</b><span>Концепт-арт и миры</span></div></div><div class="card" tabindex="0" role="button" data-open="astronaut-jellyfish" data-cat="creatures" aria-label="Астронавт и медузы"><img src="/aimaker/img/astronaut-jellyfish-s.webp" width="540" height="720" alt="Астронавт и медузы" loading="lazy" decoding="async"><span class="no">№20</span><div class="meta"><b>Астронавт и медузы</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="fox-fire" data-cat="creatures" aria-label="Огненный лис"><img src="/aimaker/img/fox-fire-s.webp" width="540" height="720" alt="Огненный лис" loading="lazy" decoding="async"><span class="no">№21</span><div class="meta"><b>Огненный лис</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="mech-owl" data-cat="creatures" aria-label="Механическая сова"><img src="/aimaker/img/mech-owl-s.webp" width="540" height="720" alt="Механическая сова" loading="lazy" decoding="async"><span class="no">№22</span><div class="meta"><b>Механическая сова</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="crystal-stag" data-cat="creatures" aria-label="Олень с аметистовыми рогами"><img src="/aimaker/img/crystal-stag-s.webp" width="540" height="720" alt="Олень с аметистовыми рогами" loading="lazy" decoding="async"><span class="no">№23</span><div class="meta"><b>Олень с аметистовыми рогами</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="lion-sunflower-mane" data-cat="creatures" aria-label="Лев с гривой из подсолнухов"><img src="/aimaker/img/lion-sunflower-mane-s.webp" width="540" height="720" alt="Лев с гривой из подсолнухов" loading="lazy" decoding="async"><span class="no">№24</span><div class="meta"><b>Лев с гривой из подсолнухов</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="octopus-library-sea" data-cat="creatures" aria-label="Осьминог с фонарями"><img src="/aimaker/img/octopus-library-sea-s.webp" width="540" height="720" alt="Осьминог с фонарями" loading="lazy" decoding="async"><span class="no">№25</span><div class="meta"><b>Осьминог с фонарями</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="android-profile-light" data-cat="creatures" aria-label="Фарфоровый андроид"><img src="/aimaker/img/android-profile-light-s.webp" width="540" height="720" alt="Фарфоровый андроид" loading="lazy" decoding="async"><span class="no">№26</span><div class="meta"><b>Фарфоровый андроид</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="hummingbird-nectar-light" data-cat="creatures" aria-label="Колибри из света"><img src="/aimaker/img/hummingbird-nectar-light-s.webp" width="540" height="720" alt="Колибри из света" loading="lazy" decoding="async"><span class="no">№27</span><div class="meta"><b>Колибри из света</b><span>Персонажи и существа</span></div></div><div class="card" tabindex="0" role="button" data-open="clockwork-heart" data-cat="objects" aria-label="Заводное сердце"><img src="/aimaker/img/clockwork-heart-s.webp" width="540" height="720" alt="Заводное сердце" loading="lazy" decoding="async"><span class="no">№28</span><div class="meta"><b>Заводное сердце</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="bottle-galaxy" data-cat="objects" aria-label="Галактика в бутылке"><img src="/aimaker/img/bottle-galaxy-s.webp" width="540" height="720" alt="Галактика в бутылке" loading="lazy" decoding="async"><span class="no">№29</span><div class="meta"><b>Галактика в бутылке</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="lightning-bottle" data-cat="objects" aria-label="Молния в банке"><img src="/aimaker/img/lightning-bottle-s.webp" width="540" height="720" alt="Молния в банке" loading="lazy" decoding="async"><span class="no">№30</span><div class="meta"><b>Молния в банке</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="tree-house-in-bulb" data-cat="objects" aria-label="Домик в лампочке"><img src="/aimaker/img/tree-house-in-bulb-s.webp" width="540" height="720" alt="Домик в лампочке" loading="lazy" decoding="async"><span class="no">№31</span><div class="meta"><b>Домик в лампочке</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="lightbulb-terrarium" data-cat="objects" aria-label="Лампа-террариум"><img src="/aimaker/img/lightbulb-terrarium-s.webp" width="540" height="720" alt="Лампа-террариум" loading="lazy" decoding="async"><span class="no">№32</span><div class="meta"><b>Лампа-террариум</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="tea-autumn-window" data-cat="objects" aria-label="Осенний чай"><img src="/aimaker/img/tea-autumn-window-s.webp" width="540" height="720" alt="Осенний чай" loading="lazy" decoding="async"><span class="no">№33</span><div class="meta"><b>Осенний чай</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="cat-blanket-fireplace" data-cat="objects" aria-label="Кот у камина"><img src="/aimaker/img/cat-blanket-fireplace-s.webp" width="720" height="405" alt="Кот у камина" loading="lazy" decoding="async"><span class="no">№34</span><div class="meta"><b>Кот у камина</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="ornament-reflection-room" data-cat="objects" aria-label="Отражение в ёлочном шаре"><img src="/aimaker/img/ornament-reflection-room-s.webp" width="540" height="720" alt="Отражение в ёлочном шаре" loading="lazy" decoding="async"><span class="no">№35</span><div class="meta"><b>Отражение в ёлочном шаре</b><span>Предметка</span></div></div><div class="card" tabindex="0" role="button" data-open="waterfall-city-ruins" data-cat="land" aria-label="Руины с водопадами"><img src="/aimaker/img/waterfall-city-ruins-s.webp" width="720" height="405" alt="Руины с водопадами" loading="lazy" decoding="async"><span class="no">№36</span><div class="meta"><b>Руины с водопадами</b><span>Пейзажи</span></div></div><div class="card" tabindex="0" role="button" data-open="ice-cave-light" data-cat="land" aria-label="Ледяная пещера"><img src="/aimaker/img/ice-cave-light-s.webp" width="540" height="720" alt="Ледяная пещера" loading="lazy" decoding="async"><span class="no">№37</span><div class="meta"><b>Ледяная пещера</b><span>Пейзажи</span></div></div><div class="card" tabindex="0" role="button" data-open="canyon-river-stars" data-cat="land" aria-label="Каньон под Млечным Путём"><img src="/aimaker/img/canyon-river-stars-s.webp" width="720" height="405" alt="Каньон под Млечным Путём" loading="lazy" decoding="async"><span class="no">№38</span><div class="meta"><b>Каньон под Млечным Путём</b><span>Пейзажи</span></div></div><div class="card" tabindex="0" role="button" data-open="volcano-aurora" data-cat="land" aria-label="Вулкан и сияние"><img src="/aimaker/img/volcano-aurora-s.webp" width="720" height="405" alt="Вулкан и сияние" loading="lazy" decoding="async"><span class="no">№39</span><div class="meta"><b>Вулкан и сияние</b><span>Пейзажи</span></div></div><div class="card" tabindex="0" role="button" data-open="spring-blossom-rain" data-cat="land" aria-label="Сакура под дождём"><img src="/aimaker/img/spring-blossom-rain-s.webp" width="720" height="405" alt="Сакура под дождём" loading="lazy" decoding="async"><span class="no">№40</span><div class="meta"><b>Сакура под дождём</b><span>Пейзажи</span></div></div><div class="card" tabindex="0" role="button" data-open="sky-whale-lighthouse" data-cat="land" aria-label="Кит у маяка"><img src="/aimaker/img/sky-whale-lighthouse-s.webp" width="540" height="720" alt="Кит у маяка" loading="lazy" decoding="async"><span class="no">№41</span><div class="meta"><b>Кит у маяка</b><span>Пейзажи</span></div></div></div>
+ </div>
+</section>
+
+<section id="video">
+ <div class="wrap">
+  <div class="sh"><h2>Ожившие<br>кадры<sup>6</sup></h2><p>Короткие ролики из моих картинок: генерация видеонейросетью (Wan 2.2) и 2.5D-оживление по карте глубины, которую строит нейросеть.</p></div>
+  <div class="vids"><div class="vid" data-open="hourglass" data-kind="v" tabindex="0" role="button" aria-label="Шторм в песочных часах"><video src="/aimaker/video/hourglass.mp4" poster="/aimaker/video/hourglass.jpg" muted loop playsinline preload="none" style="--ar:624/832"></video><span class="rec">● 4 с</span><div class="cap">Шторм в песочных часах<span>Wan 2.2 · видеонейросеть</span></div></div><div class="vid" data-open="astronaut" data-kind="v" tabindex="0" role="button" aria-label="Астронавт и медузы"><video src="/aimaker/video/astronaut.mp4" poster="/aimaker/video/astronaut.jpg" muted loop playsinline preload="none" style="--ar:960/1280"></video><span class="rec">● 6 с</span><div class="cap">Астронавт и медузы<span>2.5D · карта глубины</span></div></div><div class="vid" data-open="fox" data-kind="v" tabindex="0" role="button" aria-label="Огненный лис"><video src="/aimaker/video/fox.mp4" poster="/aimaker/video/fox.jpg" muted loop playsinline preload="none" style="--ar:960/1280"></video><span class="rec">● 6 с</span><div class="cap">Огненный лис<span>2.5D · карта глубины</span></div></div><div class="vid" data-open="whale" data-kind="v" tabindex="0" role="button" aria-label="Кит у маяка"><video src="/aimaker/video/whale.mp4" poster="/aimaker/video/whale.jpg" muted loop playsinline preload="none" style="--ar:960/1280"></video><span class="rec">● 6 с</span><div class="cap">Кит у маяка<span>2.5D · карта глубины</span></div></div><div class="vid" data-open="library" data-kind="v" tabindex="0" role="button" aria-label="Библиотека в дереве"><video src="/aimaker/video/library.mp4" poster="/aimaker/video/library.jpg" muted loop playsinline preload="none" style="--ar:960/1280"></video><span class="rec">● 6 с</span><div class="cap">Библиотека в дереве<span>2.5D · карта глубины</span></div></div><div class="vid" data-open="mushrooms" data-kind="v" tabindex="0" role="button" aria-label="Лес светящихся грибов"><video src="/aimaker/video/mushrooms.mp4" poster="/aimaker/video/mushrooms.jpg" muted loop playsinline preload="none" style="--ar:960/1280"></video><span class="rec">● 6 с</span><div class="cap">Лес светящихся грибов<span>2.5D · карта глубины</span></div></div></div>
+ </div>
+</section>
+
+<section id="service">
+ <div class="wrap">
+  <div class="sh"><h2>Что могу<br>сделать</h2><p>Стоимость и сроки – по запросу, зависят от объёма и задачи.</p></div>
+  <div class="svc">
+   <div><b>01</b><h3>Изображения</h3><p>Иллюстрации, обложки, концепт-арт, сюрреалистичные сцены, персонажи, предметные визуалы для соцсетей, сайтов и книг.</p></div>
+   <div><b>02</b><h3>Видео</h3><p>Оживляю картинки в короткие ролики: движение камеры, вода, огонь, свет. Для сторис, рилс, презентаций и шапок сайта.</p></div>
+   <div><b>03</b><h3>Серии</h3><p>Делаю целые серии в одном стиле, а не одну удачную картинку: подбор промптов, отбор, правки, апскейл до печатного размера.</p></div>
+  </div>
+  <div class="how"><span><i>1</i>описываешь идею</span><span><i>2</i>присылаю варианты</span><span><i>3</i>правки</span><span><i>4</i>готовые файлы в нужном размере</span></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2>Есть идея?<br>Соберу кадр</h2>
+  <p>Напиши, что нужно: картинка, серия или ролик. Отвечу, как это сделать и сколько займёт.</p>
+  <div class="btns"><a class="main" href="https://t.me/kiinaui" target="_blank" rel="noopener">Telegram @kiinaui</a><a href="mailto:kiinaui@icloud.com">kiinaui@icloud.com</a></div>
+ </div>
+ <div class="big" aria-hidden="true">AI</div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="y">2026</span> Егор Ралович</span><a href="/">← основной сайт ralovich.com</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+ <div class="lb-top"><div class="t" id="lbT"></div><button type="button" id="lbX" aria-label="Закрыть">✕</button></div>
+ <div class="lb-stage" id="lbS"><button type="button" class="nav prev" id="lbP" aria-label="Предыдущая">←</button><button type="button" class="nav next" id="lbN" aria-label="Следующая">→</button></div>
+ <div class="lb-bot" id="lbC"></div>
+</div>
+
+<script>
+const WORKS=[{"id": "hourglass-ocean", "cat": "surreal", "title": "Шторм в песочных часах", "w": 1350, "h": 1800}, {"id": "lava-tea", "cat": "surreal", "title": "Чашка с вулканом", "w": 1350, "h": 1800}, {"id": "piano-waterfall", "cat": "surreal", "title": "Рояль-водопад", "w": 1800, "h": 1013}, {"id": "book-ocean-waves", "cat": "surreal", "title": "Океан между страниц", "w": 1800, "h": 1013}, {"id": "teacup-whirlpool", "cat": "surreal", "title": "Водоворот в чашке", "w": 1350, "h": 1800}, {"id": "glass-head-galaxy", "cat": "surreal", "title": "Галактика в голове", "w": 1350, "h": 1800}, {"id": "ladder-moon", "cat": "surreal", "title": "Лестница к луне", "w": 1350, "h": 1800}, {"id": "hourglass-seasons", "cat": "surreal", "title": "Песочные часы времён года", "w": 1350, "h": 1800}, {"id": "fish-bowl-city", "cat": "surreal", "title": "Город в аквариуме", "w": 1350, "h": 1800}, {"id": "library-tree", "cat": "worlds", "title": "Библиотека в дереве", "w": 1350, "h": 1800}, {"id": "train-moon", "cat": "worlds", "title": "Поезд под северным сиянием", "w": 1800, "h": 1013}, {"id": "upside-down", "cat": "worlds", "title": "Перевёрнутый город", "w": 1800, "h": 1013}, {"id": "waterfall-space", "cat": "worlds", "title": "Остров с водопадом в космос", "w": 1800, "h": 1013}, {"id": "turtle-city-ocean", "cat": "worlds", "title": "Черепаха-храм", "w": 1800, "h": 1013}, {"id": "cherry-blossom-whale", "cat": "worlds", "title": "Кит в лепестках сакуры", "w": 1800, "h": 1013}, {"id": "lavender-castle-floating", "cat": "worlds", "title": "Парящий замок", "w": 1800, "h": 1013}, {"id": "tree-bridge-village", "cat": "worlds", "title": "Деревня в кронах", "w": 1800, "h": 1013}, {"id": "mushroom-kingdom-giant", "cat": "worlds", "title": "Лес светящихся грибов", "w": 1350, "h": 1800}, {"id": "underwater-castle", "cat": "worlds", "title": "Затонувший замок", "w": 1800, "h": 1013}, {"id": "astronaut-jellyfish", "cat": "creatures", "title": "Астронавт и медузы", "w": 1350, "h": 1800}, {"id": "fox-fire", "cat": "creatures", "title": "Огненный лис", "w": 1350, "h": 1800}, {"id": "mech-owl", "cat": "creatures", "title": "Механическая сова", "w": 1350, "h": 1800}, {"id": "crystal-stag", "cat": "creatures", "title": "Олень с аметистовыми рогами", "w": 1350, "h": 1800}, {"id": "lion-sunflower-mane", "cat": "creatures", "title": "Лев с гривой из подсолнухов", "w": 1350, "h": 1800}, {"id": "octopus-library-sea", "cat": "creatures", "title": "Осьминог с фонарями", "w": 1350, "h": 1800}, {"id": "android-profile-light", "cat": "creatures", "title": "Фарфоровый андроид", "w": 1350, "h": 1800}, {"id": "hummingbird-nectar-light", "cat": "creatures", "title": "Колибри из света", "w": 1350, "h": 1800}, {"id": "clockwork-heart", "cat": "objects", "title": "Заводное сердце", "w": 1350, "h": 1800}, {"id": "bottle-galaxy", "cat": "objects", "title": "Галактика в бутылке", "w": 1350, "h": 1800}, {"id": "lightning-bottle", "cat": "objects", "title": "Молния в банке", "w": 1350, "h": 1800}, {"id": "tree-house-in-bulb", "cat": "objects", "title": "Домик в лампочке", "w": 1350, "h": 1800}, {"id": "lightbulb-terrarium", "cat": "objects", "title": "Лампа-террариум", "w": 1350, "h": 1800}, {"id": "tea-autumn-window", "cat": "objects", "title": "Осенний чай", "w": 1350, "h": 1800}, {"id": "cat-blanket-fireplace", "cat": "objects", "title": "Кот у камина", "w": 1800, "h": 1013}, {"id": "ornament-reflection-room", "cat": "objects", "title": "Отражение в ёлочном шаре", "w": 1350, "h": 1800}, {"id": "waterfall-city-ruins", "cat": "land", "title": "Руины с водопадами", "w": 1800, "h": 1013}, {"id": "ice-cave-light", "cat": "land", "title": "Ледяная пещера", "w": 1350, "h": 1800}, {"id": "canyon-river-stars", "cat": "land", "title": "Каньон под Млечным Путём", "w": 1800, "h": 1013}, {"id": "volcano-aurora", "cat": "land", "title": "Вулкан и сияние", "w": 1800, "h": 1013}, {"id": "spring-blossom-rain", "cat": "land", "title": "Сакура под дождём", "w": 1800, "h": 1013}, {"id": "sky-whale-lighthouse", "cat": "land", "title": "Кит у маяка", "w": 1350, "h": 1800}],VIDS=[{"id": "hourglass", "title": "Шторм в песочных часах", "note": "Wan 2.2 · видеонейросеть", "w": 624, "h": 832, "dur": 4}, {"id": "astronaut", "title": "Астронавт и медузы", "note": "2.5D · карта глубины", "w": 960, "h": 1280, "dur": 6}, {"id": "fox", "title": "Огненный лис", "note": "2.5D · карта глубины", "w": 960, "h": 1280, "dur": 6}, {"id": "whale", "title": "Кит у маяка", "note": "2.5D · карта глубины", "w": 960, "h": 1280, "dur": 6}, {"id": "library", "title": "Библиотека в дереве", "note": "2.5D · карта глубины", "w": 960, "h": 1280, "dur": 6}, {"id": "mushrooms", "title": "Лес светящихся грибов", "note": "2.5D · карта глубины", "w": 960, "h": 1280, "dur": 6}],CATS={"surreal": "Сюрреализм", "worlds": "Концепт-арт и миры", "creatures": "Персонажи и существа", "objects": "Предметка", "land": "Пейзажи"};
+document.getElementById('y').textContent=new Date().getFullYear();
+const grid=document.getElementById('grid'),cards=[...grid.querySelectorAll('.card')];
+let filter='all';
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'});
+cards.forEach(c=>io.observe(c));
+// filters
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+ cards.forEach(c=>{const show=filter==='all'||c.dataset.cat===filter;c.classList.toggle('hide',!show);if(show)c.classList.add('in')});
+ const top=document.getElementById('works').offsetTop;if(scrollY>top+200)scrollTo({top:top-10,behavior:'smooth'});
+}));
+// videos: play when visible
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('.vid video').forEach(v=>vio.observe(v));
+// lightbox
+const lb=document.getElementById('lb'),S=document.getElementById('lbS'),T=document.getElementById('lbT'),C=document.getElementById('lbC');
+let list=[],idx=0,media=null;
+function items(kind){return kind==='v'?VIDS.map(v=>({...v,kind:'v'})):WORKS.filter(w=>filter==='all'||w.cat===filter).map(w=>({...w,kind:'i'}))}
+function render(){
+ const it=list[idx];if(media)media.remove();
+ if(it.kind==='i'){media=new Image();media.src='/aimaker/img/'+it.id+'.webp';media.alt=it.title;media.width=it.w;media.height=it.h}
+ else{media=document.createElement('video');media.src='/aimaker/video/'+it.id+'.mp4';media.poster='/aimaker/video/'+it.id+'.jpg';media.autoplay=true;media.loop=true;media.muted=true;media.playsInline=true;media.controls=true}
+ S.prepend(media);
+ T.innerHTML=it.title.replace(/</g,'&lt;')+'<small>'+(it.kind==='i'?CATS[it.cat]:'видео')+'</small>';
+ C.textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+ if(it.kind==='i'){[1,-1].forEach(d=>{const n=list[(idx+d+list.length)%list.length];if(n)new Image().src='/aimaker/img/'+n.id+'.webp'})}
+}
+function open(kind,id){list=items(kind);idx=Math.max(0,list.findIndex(x=>x.id===id));lb.classList.add('open');requestAnimationFrame(()=>lb.classList.add('show'));document.body.style.overflow='hidden';render();document.getElementById('lbX').focus()}
+function close(){lb.classList.remove('show','open');document.body.style.overflow='';if(media){media.remove();media=null}}
+function go(d){idx=(idx+d+list.length)%list.length;render()}
+document.querySelectorAll('[data-open]').forEach(el=>{el.addEventListener('click',()=>open(el.dataset.kind||'i',el.dataset.open));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.kind||'i',el.dataset.open)}})});
+document.getElementById('lbX').onclick=close;document.getElementById('lbP').onclick=()=>go(-1);document.getElementById('lbN').onclick=()=>go(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===S)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let wl=0;lb.addEventListener('wheel',e=>{const n=Date.now();if(n-wl<450||Math.abs(e.deltaY)<20)return;wl=n;go(e.deltaY>0?1:-1)},{passive:true});
+let sx=null,sy=0;S.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+S.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);sx=null},{passive:true});
+// hero parallax
+const pile=document.querySelector('.pile');
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const figs=[...pile.querySelectorAll('figure')],base=figs.map(f=>getComputedStyle(f).transform);
+ addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;figs.forEach((f,i)=>{if(f.matches(':hover'))return;const k=(i+1)*7;f.style.transform=base[i]+` translate(${x*k}px,${y*k}px)`})});
+}
+</script>
+</body>
+</html>

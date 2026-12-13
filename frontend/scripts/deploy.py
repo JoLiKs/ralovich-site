@@ -92,6 +92,11 @@ def main():
             sys.exit(1)
         upload_file(ftp, local, f'{REMOTE_BASE}/{page}/index.html')
 
+    # AI portfolio page: /aimaker/ (static, copied from public/aimaker)
+    aimaker_local = build_dir / 'aimaker'
+    if aimaker_local.exists():
+        upload_tree(ftp, aimaker_local, f'{REMOTE_BASE}/aimaker')
+
     # index.html last, so the new page only goes live once all its assets are uploaded
     for name in ['favicon.ico', 'logo192.png', 'logo512.png', 'manifest.json', 'robots.txt', 'index.html']:
         local = build_dir / name

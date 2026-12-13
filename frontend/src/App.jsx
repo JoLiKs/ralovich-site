@@ -65,6 +65,7 @@ function App() {
     { href: '#portfolio', label: t.nav.portfolio },
     { href: '#about', label: t.nav.about },
     { href: '#contact', label: t.nav.contact },
+    { href: '/aimaker/', label: lang === 'ru' ? 'AI-арт' : 'AI art', page: true },
   ]
 
   const showNotice = (text, type) => {
@@ -110,7 +111,7 @@ function App() {
               <ul className="nav-list">
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} className="nav-link" onClick={(event) => handleNavClick(event, link.href)}>
+                    <a href={link.href} className="nav-link" onClick={link.page ? undefined : (event) => handleNavClick(event, link.href)}>
                       {link.label}
                     </a>
                   </li>
