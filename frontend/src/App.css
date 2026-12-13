@@ -263,6 +263,58 @@
   }
 }
 
+/* Mobile header + burger menu (iOS Safari / Android Chrome) */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: visible !important;
+    max-width: none;
+  }
+
+  .App {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .header {
+    overflow: visible;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-menu {
+    transform: none !important;
+    visibility: hidden;
+    pointer-events: none;
+    -webkit-clip-path: inset(0 0 0 100%);
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.3s ease, -webkit-clip-path 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .nav-menu.active {
+    visibility: visible;
+    pointer-events: auto;
+    -webkit-clip-path: inset(0);
+    clip-path: inset(0);
+    transition: clip-path 0.3s ease, -webkit-clip-path 0.3s ease, visibility 0s;
+  }
+
+  /* the menu itself covers the screen; the overlay only catches taps on empty space */
+  .nav-menu-overlay {
+    background: transparent;
+  }
+}
+
 .skills-tags{margin-top:1rem;gap:.6rem}.skills-tags .tech-tag{font-size:.9rem;padding:.4rem .9rem}
 .portfolio-label{color:var(--text-light);font-weight:600}.portfolio-features{color:var(--text-muted);font-size:.9rem;line-height:1.5;margin:0 0 1rem 1.1rem}.portfolio-features li{margin-bottom:.3rem}.portfolio-link{display:inline-block;margin-top:1rem;color:var(--primary-color);font-weight:600;text-decoration:none}.portfolio-link:hover{color:#fff}
 .portfolio-live{display:flex;width:100%;margin-top:1rem;padding:.75rem 1.25rem}
