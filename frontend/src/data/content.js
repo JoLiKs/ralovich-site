@@ -28,6 +28,7 @@ export const content = {
       "items": [
         {
           "icon": "🚀",
+          "icon3d": "/static/icons/svc-rocket-3d",
           "title": "SaaS-проекты",
           "description": "Полный цикл разработки SaaS: от идеи и MVP до продукта, который готов принимать пользователей и расти.",
           "features": [
@@ -44,6 +45,7 @@ export const content = {
         },
         {
           "icon": "⚡",
+          "icon3d": "/static/icons/svc-bolt-3d",
           "title": "Скрипты автоматизации",
           "description": "Python-скрипты и сервисы для рутинных задач: парсинг, мониторинг, интеграции и автоматизация действий в браузере.",
           "features": [
@@ -56,6 +58,7 @@ export const content = {
         },
         {
           "icon": "📱",
+          "icon3d": "/static/icons/svc-phone-3d",
           "title": "Мобильные приложения на Flutter",
           "description": "Приложения под Android и iOS из одного кода – в связке с вашим backend и админкой.",
           "features": [
@@ -300,6 +303,7 @@ export const content = {
       "items": [
         {
           "icon": "🚀",
+          "icon3d": "/static/icons/svc-rocket-3d",
           "title": "SaaS projects",
           "description": "Full-cycle SaaS development: from idea and MVP to a product ready to onboard users and grow.",
           "features": [
@@ -316,6 +320,7 @@ export const content = {
         },
         {
           "icon": "⚡",
+          "icon3d": "/static/icons/svc-bolt-3d",
           "title": "Automation scripts",
           "description": "Python scripts and services for routine work: scraping, monitoring, integrations and browser automation.",
           "features": [
@@ -328,6 +333,7 @@ export const content = {
         },
         {
           "icon": "📱",
+          "icon3d": "/static/icons/svc-phone-3d",
           "title": "Flutter mobile apps",
           "description": "Android and iOS apps from a single codebase, connected to your backend and admin panel.",
           "features": [

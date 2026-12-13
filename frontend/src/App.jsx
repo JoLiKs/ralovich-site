@@ -193,7 +193,13 @@ function App() {
             {t.services.items.map((service) => (
               <motion.div key={service.title} className={`service-card ${service.featured ? 'featured' : ''}`} whileHover={{ y: -6 }}>
                 {service.featured && <div className="service-badge">{service.badge}</div>}
-                <div className="service-icon">{service.icon}</div>
+                {service.icon3d ? (
+                  <div className="service-icon service-icon--3d">
+                    <img src={`${service.icon3d}-192.webp`} srcSet={`${service.icon3d}-128.webp 128w, ${service.icon3d}-192.webp 192w`} sizes="(max-width: 480px) 60px, (max-width: 768px) 64px, 76px" width="76" height="76" alt="" decoding="async" draggable="false" />
+                  </div>
+                ) : (
+                  <div className="service-icon">{service.icon}</div>
+                )}
                 <h3 className="service-title">{service.title}</h3>
                 <p className="service-description">{service.description}</p>
                 <ul className="service-features">{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>

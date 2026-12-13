@@ -468,3 +468,12 @@
 [data-theme=light] .social-link{background:#14141c0d;color:#14141c}
 [data-theme=light] .social-link:hover{color:#fff}
 [data-theme=light] ::-webkit-scrollbar-track{background:#14141c0d}
+
+/* 3D service icons (Fluent Emoji 3D, MIT, Microsoft) */
+.service-card .service-icon.service-icon--3d{background:none;border-radius:0;box-shadow:none;height:76px;margin-bottom:1.25rem;width:76px}
+.service-card .service-icon.service-icon--3d img{display:block;filter:drop-shadow(0 10px 16px #764ba259);height:100%;object-fit:contain;transition:transform .35s ease;user-select:none;width:100%}
+.service-card:hover .service-icon.service-icon--3d img{transform:translateY(-3px) rotate(-4deg) scale(1.05)}
+[data-theme=light] .service-card .service-icon.service-icon--3d img{filter:drop-shadow(0 10px 14px #667eea40)}
+@media (max-width:768px){.service-card .service-icon.service-icon--3d{height:64px;margin-bottom:1rem;width:64px}}
+@media (max-width:480px){.service-card .service-icon.service-icon--3d{height:60px;width:60px}}
+@media (prefers-reduced-motion:reduce){.service-card .service-icon.service-icon--3d img{transition:none}.service-card:hover .service-icon.service-icon--3d img{transform:none}}
