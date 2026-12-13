@@ -52,7 +52,7 @@ h1 .h{color:var(--hot);display:inline-block;transform:rotate(-4deg)}
 .pile{position:relative;height:min(78vh,680px)}
 .pile figure{position:absolute;border:7px solid var(--paper);border-bottom-width:34px;box-shadow:0 30px 60px rgba(0,0,0,.55);background:var(--paper);transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:zoom-in;will-change:transform}
 .pile figure img{width:100%;height:100%;object-fit:cover}
-.pile figcaption{position:absolute;left:4px;right:4px;bottom:-28px;font:600 11px/1.2 Manrope,sans-serif;color:#3a312a;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pile figcaption{position:absolute;left:4px;right:4px;bottom:-28px;font:600 11px/1.2 Manrope,sans-serif;color:#3a312a;letter-spacing:.06em;white-space:normal;overflow-wrap:anywhere;text-align:center}
 .pile figure:hover{z-index:9;transform:rotate(0deg) scale(1.05)!important}
 .p1{width:50%;aspect-ratio:3/4;left:0;top:8%;transform:rotate(-8deg)}
 .p2{width:52%;aspect-ratio:3/4;left:26%;top:0;transform:rotate(5deg);z-index:2}
@@ -88,8 +88,9 @@ h2 sup{font:700 .28em/1 Manrope,sans-serif;color:var(--hot);vertical-align:top;m
 .card:hover img{transform:scale(1.06)}
 .card .meta{position:absolute;inset:auto 0 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,rgba(10,8,6,.88));display:flex;justify-content:space-between;align-items:flex-end;gap:10px;transform:translateY(100%);transition:transform .4s}
 .card:hover .meta,.card:focus-visible .meta{transform:none}
-.card .meta b{font:700 14px/1.25 Manrope,sans-serif}
-.card .meta span{font:700 10px/1 Unbounded,sans-serif;color:var(--acid);white-space:nowrap}
+.card .meta{flex-wrap:wrap}
+.card .meta b{font:700 14px/1.25 Manrope,sans-serif;min-width:0;flex:1 1 60%;overflow-wrap:anywhere}
+.card .meta span{font:700 10px/1.2 Unbounded,sans-serif;color:var(--acid);white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .card .no{position:absolute;top:10px;left:10px;font:700 10px/1 Unbounded,sans-serif;background:rgba(15,13,11,.7);padding:6px 8px;border-radius:99px;backdrop-filter:blur(6px)}
 .card:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 @media (hover:none){.card .meta{transform:none;padding-top:30px}.card .meta b{font-size:12px}}
@@ -98,7 +99,8 @@ h2 sup{font:700 .28em/1 Manrope,sans-serif;color:var(--hot);vertical-align:top;m
 .vid{position:relative;border-radius:4px;overflow:hidden;background:var(--ink2);cursor:zoom-in;border:1px solid var(--line)}
 .vid video{width:100%;aspect-ratio:var(--ar,3/4);object-fit:cover}
 .vid .cap{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font:600 14px/1.3 Manrope,sans-serif}
-.vid .cap span{font:700 10px/1.3 Unbounded,sans-serif;color:var(--hot);white-space:nowrap}
+.vid .cap{flex-wrap:wrap;overflow-wrap:anywhere}
+.vid .cap span{font:700 10px/1.3 Unbounded,sans-serif;color:var(--hot);white-space:normal;overflow-wrap:anywhere}
 .vid .rec{position:absolute;top:10px;left:10px;font:700 10px/1 Unbounded,sans-serif;background:var(--hot);color:var(--ink);padding:6px 8px;border-radius:99px}
 /* service */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;border-top:1px solid var(--line)}
@@ -130,7 +132,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 .lb.open{display:grid}
 .lb.show{opacity:1}
 .lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,3vw,30px);gap:12px}
-.lb-top .t{font:700 clamp(13px,1.6vw,17px)/1.3 Unbounded,sans-serif}
+.lb-top .t{font:700 clamp(13px,1.6vw,17px)/1.3 Unbounded,sans-serif;min-width:0;flex:1 1 auto;overflow-wrap:anywhere;word-break:break-word}
 .lb-top .t small{display:block;font:600 11px/1.4 Manrope,sans-serif;color:var(--acid);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
 .lb-stage{position:relative;display:grid;place-items:center;min-height:0;padding:0 clamp(8px,6vw,90px)}
 .lb-stage img,.lb-stage video{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;object-fit:contain;border-radius:3px;box-shadow:0 20px 80px rgba(0,0,0,.6);user-select:none;-webkit-user-drag:none}
@@ -157,6 +159,19 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
  .sticker{width:92px;height:92px;font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+footer .flink{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:0;cursor:pointer}
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:1100;padding:0 1rem 1rem;pointer-events:none}
+.cookie-banner[hidden]{display:none}
+.cookie-banner-inner{pointer-events:auto;max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;padding:1.1rem 1.4rem;border-radius:16px;background:rgba(18,18,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:rgba(255,255,255,.85)}
+.cookie-banner-text{flex:1;min-width:0}
+.cookie-banner-text strong{display:block;color:#fff;font:700 15px/1.3 Manrope,sans-serif;margin-bottom:4px}
+.cookie-banner-text p{margin:0;font:400 13.6px/1.5 Manrope,sans-serif;overflow-wrap:anywhere}
+.cookie-banner-text a{color:#9aa8ff;text-decoration:underline;text-underline-offset:2px;border:0}
+.cookie-banner-current{margin-top:6px!important;color:rgba(255,255,255,.6)}
+.cookie-banner-actions{display:flex;gap:.6rem;flex-shrink:0}
+.cookie-btn{min-width:120px;min-height:44px;padding:.6rem 1.2rem;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:600 14.4px/1.2 Manrope,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.cookie-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
+@media (max-width:640px){.cookie-banner{padding:0 .5rem .5rem}.cookie-banner-inner{flex-direction:column;align-items:stretch;gap:.9rem;padding:1rem;max-height:calc(100svh - 16px);overflow-y:auto}.cookie-banner-actions{width:100%}.cookie-btn{flex:1;min-width:0}}
 </style>
 </head>
 <body>
@@ -180,7 +195,6 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   <div class="hero-stats">
    <div>41<span>работ в галерее</span></div>
    <div>6<span>коротких сюжетов</span></div>
-   <div>5<span>направлений</span></div>
   </div>
  </div>
  <div class="pile" aria-hidden="false">
@@ -228,7 +242,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 </section>
 </main>
 <footer><div class="wrap">
-<nav class="flinks" aria-label="Документы"><a href="/privacy/">Политика конфиденциальности</a><a href="/privacy/#cookies">Политика cookie</a><a href="/offer/">Публичная оферта</a></nav>
+<nav class="flinks" aria-label="Документы"><a href="/privacy/">Политика конфиденциальности</a><a href="/privacy/#cookies">Политика cookie</a><button type="button" id="ckOpen" class="flink">Настройки cookie</button><a href="/offer/">Публичная оферта</a></nav>
 <div class="freq">Ралович Егор Валерьевич, физическое лицо, плательщик налога на профессиональный доход, УНП CE5520487</div>
 <div class="fbot"><span>© <span id="y">2026</span> Егор Ралович</span><a href="/">← основной сайт ralovich.com</a></div>
 </div></footer>
@@ -285,6 +299,32 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:red
  const figs=[...pile.querySelectorAll('figure')],base=figs.map(f=>getComputedStyle(f).transform);
  addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;figs.forEach((f,i)=>{if(f.matches(':hover'))return;const k=(i+1)*7;f.style.transform=base[i]+` translate(${x*k}px,${y*k}px)`})});
 }
+</script>
+<div class="cookie-banner" id="ck" role="region" aria-label="Согласие на файлы cookie" hidden>
+ <div class="cookie-banner-inner">
+  <div class="cookie-banner-text">
+   <strong>Файлы cookie</strong>
+   <p>Сайт хранит в браузере только выбранные язык и тему – без этого он не работает так, как вы настроили. С вашего согласия подключится Google Analytics: он ставит cookie для статистики посещений и передаёт данные Google LLC в США, где не обеспечивается надлежащий уровень защиты персональных данных. <a href="/privacy/#cookies">Подробнее и о рисках – в Политике обработки персональных данных</a>.</p>
+   <p class="cookie-banner-current" id="ckCur" hidden></p>
+  </div>
+  <div class="cookie-banner-actions"><button type="button" class="cookie-btn" id="ckYes">Принять</button><button type="button" class="cookie-btn" id="ckNo">Отклонить</button></div>
+ </div>
+</div>
+<script>
+(function(){
+var KEY='cookie-consent',V=1,MAX=182*24*60*60*1000,GA='G-93J0D5WFVV',loaded=false;
+var ck=document.getElementById('ck'),cur=document.getElementById('ckCur');
+function read(){try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(!r||r.v!==V||typeof r.analytics!=='boolean'||typeof r.ts!=='number')return null;if(Date.now()-r.ts>MAX)return null;return r}catch(e){return null}}
+function enable(){window['ga-disable-'+GA]=false;if(loaded)return;loaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',GA,{page_path:location.pathname,cookie_expires:182*24*60*60,linker:{domains:['ralovich.by','www.ralovich.by','ralovich.com','www.ralovich.com']}});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s)}
+function disable(){window['ga-disable-'+GA]=true;var names=document.cookie.split(';').map(function(c){return c.split('=')[0].trim()}).filter(function(n){return /^_ga($|_)|^_gid$|^_gat/.test(n)});var host=location.hostname,parts=host.split('.'),doms=['',host,'.'+host];for(var i=1;i<parts.length-1;i++)doms.push('.'+parts.slice(i).join('.'));names.forEach(function(n){doms.forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'')})})}
+function save(a){var v={v:V,analytics:!!a,ts:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}if(a)enable();else disable();ck.hidden=true}
+var c=read();
+if(c&&c.analytics)enable();
+if(!c)ck.hidden=false;
+document.getElementById('ckYes').onclick=function(){save(true)};
+document.getElementById('ckNo').onclick=function(){save(false)};
+document.getElementById('ckOpen').onclick=function(){var x=read();if(x){cur.textContent=x.analytics?'Сейчас: аналитика разрешена.':'Сейчас: аналитика отклонена.';cur.hidden=false}else cur.hidden=true;ck.hidden=false};
+})();
 </script>
 </body>
 </html>
